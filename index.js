@@ -40,6 +40,20 @@ async function run() {
       const user = await usersCollection.findOne(query);
       res.send(user);
     });
+    app.put("/users/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const updatedUser = req.body;
+      console.log(updatedUser);
+      const updateDoc = {
+        $set: {
+          name: updatedUser.name,
+          email: updatedUser.email,
+        },
+      };
+      const result = await usersCollection.updateOne(query, updateDoc);
+      res.send(result);
+    });
 
     app.post("/users", async (req, res) => {
       console.log("hitting the post", req.body);
